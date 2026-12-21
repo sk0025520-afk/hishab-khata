@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">হিসাব খাতা</string>
+    <string name="app_tagline">প্রতিদিনের আয় ও ব্যয়ের সহজ ও নিরাপদ হিসাব</string>
+    <string name="nav_home">হিসাব</string>
+    <string name="nav_reports">রিপোর্ট</string>
+    <string name="nav_settings">সেটিংস</string>
+    <string name="sign_in_google">Google দিয়ে লগইন করুন</string>
+    <string name="sign_out">সাইন আউট</string>
+    <string name="add_entry">নতুন হিসাব</string>
+    <string name="edit_entry">হিসাব সম্পাদনা</string>
+    <string name="save">সংরক্ষণ করুন</string>
+    <string name="delete">মুছে ফেলুন</string>
+    <string name="cancel">বাতিল</string>
+    <string name="expense">খরচ</string>
+    <string name="income">আয়</string>
+    <string name="net_balance">মোট ব্যালেন্স</string>
+    <string name="monthly_budget">মাসিক বাজেট</string>
+    <string name="share_report">মাসিক হিসাব শেয়ার করুন</string>
+</resources>

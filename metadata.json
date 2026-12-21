@@ -1,0 +1,6 @@
+{
+  "name": "হিসাব খাতা",
+  "description": "প্রতিদিনের আয় ও ব্যয়ের সহজ হিসাব রাখার অ্যাপ",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

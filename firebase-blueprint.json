@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "LedgerEntry": {
+      "title": "LedgerEntry",
+      "description": "A single daily income or expense transaction owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short display title of the transaction (1-80 chars)."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Positive monetary amount in BDT (> 0 and <= 1000000000)."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["INCOME", "EXPENSE"],
+          "description": "Whether this entry is income or expense."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "FOOD",
+            "TRANSPORT",
+            "BILLS",
+            "HEALTH",
+            "EDUCATION",
+            "SHOPPING",
+            "ENTERTAINMENT",
+            "OTHER_EXPENSE",
+            "SALARY",
+            "BUSINESS",
+            "FREELANCE",
+            "GIFT",
+            "OTHER_INCOME"
+          ],
+          "description": "Category key for reporting and iconography."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["CASH", "BKASH", "NAGAD", "BANK", "CARD"],
+          "description": "Payment channel used for this transaction."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional note or detail (0-200 chars). Omitted when blank."
+        },
+        "dateEpochMillis": {
+          "type": "integer",
+          "description": "Unix epoch milliseconds of the transaction date."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Calendar day key formatted as YYYY-MM-DD."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "amount",
+        "type",
+        "category",
+        "paymentMethod",
+        "dateEpochMillis",
+        "dateKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "User budget and display preferences stored per account.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "monthlyBudget": {
+          "type": "number",
+          "description": "Monthly expense budget target (>= 0 and <= 1000000000)."
+        },
+        "useBengaliDigits": {
+          "type": "boolean",
+          "description": "Whether amounts render in Bengali numerals (০-৯) or Western digits (0-9)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "monthlyBudget",
+        "useBengaliDigits",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/LedgerEntry" },
+      "description": "Per-user private collection of daily income and expense records."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Per-user private settings documents (specifically 'preferences')."
+    }
+  }
+}
